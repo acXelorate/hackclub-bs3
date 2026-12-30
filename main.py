@@ -17,7 +17,7 @@ from rooms import *
 
 SAVE_PATH = os.path.join(EXE_DIR, "save.json")
 
-v=1.003
+v=1.1
 
 if online and mainEventData["version"]==v:
     online=True

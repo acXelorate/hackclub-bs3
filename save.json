@@ -1,0 +1,41 @@
+{
+    "version": 1.003,
+    "stages": [
+        [
+            "campaign",
+            0,
+            0
+        ]
+    ],
+    "completed": [],
+    "units": [
+        0
+    ],
+    "loadout": [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+    ],
+    "research": 1,
+    "efficiency": 1,
+    "fLoadout": false,
+    "fShop": false,
+    "fGatcha": false,
+    "xp": 0,
+    "evils": [
+        0
+    ],
+    "slot": [
+        0,
+        0,
+        0
+    ],
+    "slotId": 1
+}
