@@ -4,6 +4,7 @@ campaign=[
     {
         "name": "The Beggining",
         "levels":[
+            
             {"name":"Tutorial",
              "enemies":[0],
              "aieff1":0.1,
@@ -37,7 +38,7 @@ campaign=[
             "aieff2":0.1,
             "hp":120,
             "xp":1000,
-            "unlockLevel":[["campaign",0,4],["campaign",1,0]],
+            "unlockLevel":["campaign",0,4],
             "unlockFeature":["shop"]
             },
             {"name":"Level 4",
@@ -138,7 +139,7 @@ campaign=[
             "aieff2":1.0,
             "hp":500,
             "xp":1000,
-            "unlockLevel":[["campaign",0,16],["campaign",1,2]],
+            "unlockLevel":["campaign",0,16],
             "unlockUnit": 6
             },
             {"name":"Level 16",
@@ -181,8 +182,9 @@ campaign=[
             "aieff2":0.8,
             "hp":750,
             "xp":3000,
-            "unlockLevel":[["campaign",0,21],["campaign",2,0]],
-            "unlockUnit": 9
+            "unlockLevel":[["campaign",0,21],["campaign",1,0]],
+            "unlockUnit": 9,
+            "unlockFeature":["gatcha"]
             },
             {"name":"Bonus Stage 1",
             "enemies":[0,1,2,9],
@@ -204,30 +206,176 @@ campaign=[
         ]
     },
     {
-        "name": "Bonus Stages",
-        
-        "levels":[
-            {"name":"Xp Stage",
-            "enemies":[2,10,3],
-            "aieff1":0.35,
-            "aieff2":0.3,
-            "hp":200,
-            "xp":1500,
-            "xp2":500,
-            "unlockLevel":["campaign",1,1]
+        "name": "Into the Caves",
+        "levels": [
+            {
+                "name":"Cave Level 1",
+                "enemies":[15,14,0,2],
+                "aieff1": 0.3,
+                "aieff2": 1,
+                "hp": 750,
+                "xp": 1500,
+                "unlockLevel": ["campaign",1,1],
+                "visual": 1
             },
-            {"name":"Xp Stage 2",
-            "enemies":[3,4,5,10,11,12],
-            "aieff1":0.7,
-            "aieff2":0.7,
-            "hp":200,
-            "xp":2500,
-            "xp2":1000
-            }
-            ]
-    },
+            {
+                "name":"Cave Level 2",
+                "enemies":[15,5,7],
+                "aieff1": 0.4,
+                "aieff2": 1.2,
+                "hp": 800,
+                "xp": 1600,
+                "unlockLevel": ["campaign",1,2],
+                "visual": 1
+            },
+            {
+                "name":"Cave Level 3",
+                "enemies":[9,15,5,7],
+                "aieff1": 0.8,
+                "aieff2": 0.8,
+                "hp": 850,
+                "xp": 1700,
+                "unlockLevel": ["campaign",1,3],
+                "visual": 1
+            },
+            {
+                "name":"Cave Level 4",
+                "enemies":[0,15,6],
+                "aieff1": 1,
+                "aieff2": 1,
+                "hp": 900,
+                "xp": 1800,
+                "unlockLevel": ["campaign",1,4],
+                "visual": 1
+            },
+            {
+                "name":"The Destroyer",
+                "enemies":[15],
+                "trueEvils": [15,23],
+                "aieff1": 0.5,
+                "aieff2": 0,
+                "hp": 1000,
+                "xp": 5000,
+                "boss":[75,23],
+                "unlockLevel": ["campaign",1,5],
+                "visual": 1,
+                "slot": [0,1]
+            },
+            {
+                "name":"Cave Level 6",
+                "enemies":[15,15,23,2,10,4],
+                "aieff1": 0.8,
+                "aieff2": 0.8,
+                "hp": 950,
+                "xp": 1900,
+                "unlockLevel": ["campaign",1,6],
+                "visual": 1
+            },
+            {
+                "name":"Cave Level 7",
+                "enemies":[23,19,13,14],
+                "aieff1": 0.8,
+                "aieff2": 0.8,
+                "hp": 1000,
+                "xp": 2000,
+                "unlockLevel": ["campaign",1,7],
+                "visual": 1
+            },
+            {
+                "name":"Cave Level 8",
+                "enemies":[16,4,20,1],
+                "aieff1": 0.8,
+                "aieff2": 0.8,
+                "hp": 1050,
+                "xp": 2100,
+                "unlockLevel": ["campaign",1,8],
+                "visual": 1
+            },
+            {
+                "name":"Cave Level 9",
+                "enemies":[14,15,23,10,13],
+                "aieff1": 1,
+                "aieff2": 1,
+                "hp": 1100,
+                "xp": 2200,
+                "unlockLevel": ["campaign",1,9],
+                "visual": 1
+            },
+            {
+                "name":"The Devouer",
+                "enemies":[15,23,6],
+                "trueEvils":[15,23,6,25],
+                "aieff1": 1,
+                "aieff2": 1,
+                "hp": 1500,
+                "xp": 5000,
+                "boss":[75,25],
+                "unlockLevel": ["campaign",1,10],
+                "visual": 1,
+                "slot": [0,1]
+            },
+            {
+                "name":"Cave Level 11",
+                "enemies":[14,15,4,3],
+                "aieff1": 1,
+                "aieff2": 1,
+                "hp": 1200,
+                "xp": 2300,
+                "unlockLevel": ["campaign",1,11],
+                "visual": 1
+            },
+            {
+                "name":"Cave Level 12",
+                "enemies":[8,9,20,15],
+                "aieff1": 1,
+                "aieff2": 1,
+                "hp": 1300,
+                "xp": 2400,
+                "unlockLevel": ["campaign",1,12],
+                "visual": 1
+            },
+            {
+                "name":"Cave Level 13",
+                "enemies":[0,1,2,3,4,5,6,7,8,9],
+                "aieff1": 1.4,
+                "aieff2": 1,
+                "hp": 1400,
+                "xp": 2500,
+                "unlockLevel": ["campaign",1,13],
+                "visual": 1
+            },
+            {
+                "name":"Cave Level 14",
+                "enemies":[0,1,2,3,4,5,6,7,8,9,14,15,23,5,6,7,8,9,14,15,23],
+                "aieff1": 1.4,
+                "aieff2": 1,
+                "hp": 1500,
+                "xp": 2500,
+                "unlockLevel": ["campaign",1,14],
+                "visual": 1,
+                "slot": [0,1]
+            },
+            {
+                "name":"Rematch",
+                "enemies":[1],
+                "trueEvils":[1,28],
+                "aieff1": 0.1,
+                "aieff2": 0,
+                "hp": 3000,
+                "xp": 10000,
+                "unlockUnit":26,
+                "boss":[100,28],
+                "unlockLevel": [["campaign",1,15],["campaign",2,0]],
+                "visual": 1,
+                "slot": [1,1]
+            },
+        ]
+    }
+
     
 ]
+
+levelEvent=[]
 
 defaultData={
     "stages":[
@@ -240,7 +388,11 @@ defaultData={
     "efficiency":1,
     "fLoadout":False,
     "fShop":False,
-    "xp":0
+    "fGatcha":False,
+    "xp":0,
+    "evils":[0],
+    "slot":[0,0,0],
+    "slotId":0
 }
 
 {"name":"Test",
@@ -251,6 +403,15 @@ defaultData={
 
 {"name":"Test2",
         "enemies":[0],
+        "boss":[100,25],
         "aieff1":0,
-        "aieff2":1,
+        "aieff2":0,
         "hp":1}
+
+{"name":"Test2",
+    "enemies":[0],
+    "boss":[100,25],
+    "aieff1":0,
+    "aieff2":0,
+    "xp":0,
+    "hp":1}

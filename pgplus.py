@@ -1,7 +1,7 @@
 import pygame as pg
 pg.font.init()
 
-"""Version 1.0.1 - bs3 release"""
+"""Version 1.0.2 - bs3 release"""
 
 def init():
     global webbrowser
@@ -80,26 +80,30 @@ class draw:
         pg.draw.line(surf,color,startpos,endpos,w)
         
     @staticmethod
+    def ellipse(surf,cam,color,_rect,w=0,gui=True):
+        _rect=rect.get_smart_rect(_rect,cam,gui)
+        pg.draw.ellipse(surf,color,_rect,w)
+        
+    @staticmethod
     def button(surf,cam,button,gui=True):
+        
         _rect=button.Rect.copy()
-        if button.fontType=="Font":
-            font=pg.font.Font(button.fontName,button.fontSize)
-        else:
-            font=pg.font.SysFont(button.fontName,button.fontSize)
-        if button.hoverEffect=="popup":
+        
+        if button.hoverEffect=="popup" and button.scale!=1:
             center=_rect.center
             _rect.w*=button.scale
             _rect.h*=button.scale
             _rect.center=center
-            if button.fontType=="Font":
-                font=pg.font.Font(button.fontName,int(button.fontSize*button.scale))
-            else:
-                font=pg.font.SysFont(button.fontName,int(button.fontSize*button.scale))
+            
+            txt=pg.transform.scale(button.txt,[button.scale*button.txtSize[0],button.scale*button.txtSize[1]])
+            
+        else:
+            txt=button.txt
                 
         draw.rect(surf,cam,button.bgColor,_rect,gui=gui,border_radius=button.borderRadius)
         draw.rect(surf,cam,button.lineColor,_rect,5,gui=gui,border_radius=button.borderRadius)
         center=_rect.center
-        txt=font.render(button.text,True,button.textColor)
+        
         r=txt.get_rect(center=center)
         blit(surf,cam,txt,r,gui=gui)
 
@@ -180,8 +184,8 @@ class rect:
 class advanced:
     @staticmethod
     class TextBox:
-        def __init__(self,rect:pg.Rect,bgColor="white",textColor="black",font=pg.font.Font(None,50),fonttype="Font",fontname=None):
-            """fonttype is either Font or Sysfont"""
+        def __init__(self,rect:pg.Rect,bgColor="white",textColor="black",font=pg.font.Font(None,50),fonttype="Font",fontname=None,flags=[]):
+            """fonttype is either Font or Sysfont , flags: allChars->Every character avaivable"""
             self.Rect=rect
             self.bgColor=bgColor
             self.textColor=textColor
@@ -190,9 +194,11 @@ class advanced:
             self.fontname=fontname
 
             self.text=""
+            self.flags=flags
 
         def step(self,events,drawSelf=True,surf=None,cam=None):
-            """If drawSelf is True, must fill out surf,cam | Returns if pressed key return/kp_enter"""
+            """If drawSelf is True, must fill out surf,cam \n
+            Returns True if pressed key return/kp_enter"""
             b=0
             for event in events:
                 if event.type==pg.KEYDOWN:
@@ -203,7 +209,7 @@ class advanced:
                     elif event.key in [pg.K_RETURN, pg.K_KP_ENTER]:
                         b=1
 
-                    elif event.unicode.lower() in consts.asciivalues: self.text+=event.unicode
+                    elif event.unicode.lower() in consts.asciivalues or "allChars" in self.flags: self.text+=event.unicode
 
             if drawSelf:
                 draw.TextBox(surf,cam,self)
@@ -216,7 +222,7 @@ class advanced:
     @staticmethod
     class Button:
         def __init__(self,rect,text:str,function,bgColor="white",lineColor="black",textColor="black",fontType="Font",fontName=None,fontSize=50,hoverEffect=None,borderRadius=-1,flags:dict={}):
-            """fonttype is either Font or Sysfont, hovereffect: None, popup"""
+            """fonttype is either Font or Sysfont, hovereffect: None, popup, bgColor"""
             self.Rect=rect
             self.text=text
             self.function=function
@@ -235,11 +241,26 @@ class advanced:
             if self.hoverEffect=="popup":
                 self.scale=1.0
                 
+            if self.hoverEffect=="bgColor":
+                self.hoverColor="lightgray"
+                if "hoverColor" in self.flags:
+                    self.hoverColor=self.flags["hoverColor"]
+                self.unHoverColor=self.bgColor
+                
             if "hoverSfx" in self.flags.keys():
                 self.hoverSfx=pg.mixer.Sound(self.flags["hoverSfx"])
                 
             if "clickSfx" in self.flags.keys():
                 self.clickSfx=pg.mixer.Sound(self.flags["clickSfx"])
+                
+            if self.fontType=="Font":
+                self.font=pg.font.Font(self.fontName,self.fontSize)
+            else:
+                self.font=pg.font.SysFont(self.fontName,self.fontSize)
+                
+            self.txt=self.font.render(self.text,True,self.textColor)
+                
+            self.txtSize=self.txt.get_size()
                 
         def runFunction(self):
             if "functionParameters" in self.flags:
@@ -280,10 +301,14 @@ class advanced:
                 if self.hoverEffect=="popup":
                     if self.scale>1.0:
                         self.scale-=0.02
+                if self.hoverEffect=="bgColor":
+                    self.bgColor=self.unHoverColor
             else:
                 if self.hoverEffect=="popup":
                     if self.scale<1.1:
                         self.scale+=0.02
+                if self.hoverEffect=="bgColor":
+                    self.bgColor=self.hoverColor
             
             draw.button(surf,cam,self,gui)
             
@@ -311,7 +336,6 @@ class advanced:
                 rect=pg.Rect(0,self.Rect.y,100,100)
                 rect.right=self.Rect.w
                 rect.x+=self.Rect.x
-                print(rect)
                 self.buttons.append(advanced.Button(rect,"X",self.flags["closeButton"],"red",textColor="white",fontSize=100,borderRadius=self.borderRadius))
                 
         def draw(self,surf,cam,gui=True):
@@ -438,6 +462,16 @@ class pyplus:
     def roundint(n,divisable):
         """for example if n=103 and divisable=100 n will become 100 (424,200->400,...)"""
         return (n//divisable)*divisable
+
+    @staticmethod
+    def bulkReplace(string:str,find:list,replace:str):
+        """Replace multiple strings with 1 character"""
+        for i in find:
+            string=string.replace(i,replace)
+            
+        return string
+
+
 
     @staticmethod
     def getState(n):

@@ -7,11 +7,11 @@ def quickload(path):
 imgBG=quickload("background.png")
 
 bg=[
-    quickload("bg1.png")
+    quickload("bg1.png"), quickload("bg2.png")
 ]
 
 floor=[
-    quickload("floor1.png")
+    quickload("floor1.png"), quickload("floor2.png")
 ]
 
 tower=[

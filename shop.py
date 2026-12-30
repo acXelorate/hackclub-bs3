@@ -28,10 +28,41 @@ shop=[
         "limit":["campaign",0,15]
     },
     {
+        "type":"unit",
+        "index":16,
+        "cost":3000,
+        "limit":["campaign",0,20]
+    },
+    {
+        "type":"unit",
+        "index":17,
+        "cost":3000,
+        "limit":["campaign",0,20]
+    },
+    {
         "type": "upgrade",
         "name": "Efficiency",
         "cost": 1000,
         "cap": 10,
         "scale": 1.2
     }
+    
 ]
+
+slotChoices=[
+    [18,19,20],
+    [27,29,30]
+]
+
+slotRemaining=[]
+
+{
+    "type": "currency",
+    "name": "slot",
+    "index": 0,
+    "title": "Classic Token",
+    "cost": 2500,
+    "limit": ["campaign",0,20],
+    "sprite": 0,
+    "quantity": 1
+}

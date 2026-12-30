@@ -57,11 +57,32 @@ class visual:
         pgp.draw.rect(window,cam,"black",pg.Rect(45,145,1820,900),5,border_radius=20)
         
     @staticmethod
-    def drawInGameBackground():
+    def drawTitleEvils():
+        pgp.blit(window,cam,floor[0],0,800)
+        pgp.blit(window,cam,tTitleEvils,rTitleEvils)
+        
+    @staticmethod
+    def drawTitleSlot():
+        pgp.blit(window,cam,tTitleSlot,rTitleSlot)
+    
+    @staticmethod
+    def drawInGameBackground(visualEffect,hp1,hp2):
         window.fill("blue")
-        pgp.blit(window,cam,bg[0],0,0)
+        pgp.blit(window,cam,bg[visualEffect],0,0)
+        
+        pgp.blit(window,cam,tower[0][0],t1)
+        pgp.blit(window,cam,tower[0][1],t2)
+
+        txt=font4.render(f"{hp1} hp",True,"white")
+        rTxt=txt.get_rect(y=t1.y+25,centerx=t1.centerx)
+        pgp.blit(window,cam,txt,rTxt,gui=False)
+
+        txt=font4.render(f"{hp2} hp",True,"white")
+        rTxt=txt.get_rect(y=t2.y+25,centerx=t2.centerx)
+        pgp.blit(window,cam,txt,rTxt,gui=False)
+        
         pgp.draw.rect(window,cam,"green",rGameFloor)
-        pgp.blit(window,cam,floor[0],0,700)
+        pgp.blit(window,cam,floor[visualEffect],0,680)
         
     @staticmethod
     def drawMoney(level,mon):
@@ -74,19 +95,9 @@ class visual:
     
     @staticmethod
     def drawCastle(hp1,hp2):
-        #pgp.draw.rect(window,cam,"gray",t1,gui=False)
-        #pgp.draw.rect(window,cam,"gray",t2,gui=False)
+        pass
         
-        pgp.blit(window,cam,tower[0][0],t1)
-        pgp.blit(window,cam,tower[0][1],t2)
         
-        txt=font4.render(f"{hp1} hp",True,"white")
-        rTxt=txt.get_rect(y=t1.y+25,centerx=t1.centerx)
-        pgp.blit(window,cam,txt,rTxt,gui=False)
-        
-        txt=font4.render(f"{hp2} hp",True,"white")
-        rTxt=txt.get_rect(y=t2.y+25,centerx=t2.centerx)
-        pgp.blit(window,cam,txt,rTxt,gui=False)
     
     @staticmethod    
     def drawPortraits(loadoutdict,mousex,mousey,leftclick,mon,research,keys):
@@ -130,7 +141,7 @@ class visual:
                     pgp.blit(window,cam,txt,rtxt)
                 
                 if ((leftclick and pgp.rect.collidepoint(cam,rect,mousex,mousey)) or keys[numkeys[index]]) and condition:
-                    goods.append(Unit(pg.Rect(1600,550,150,150),-1,loadout[index]))
+                    goods.append(Unit(pg.Rect(1600,550-random.randint(0,20),150,150),-1,loadout[index]))
                     mon-=loadoutdict[index]["cost"]
                     loadoutdict[index]["tick"]=0
                     channel = pg.mixer.find_channel(True)
@@ -143,22 +154,59 @@ class visual:
         return mon
     
     @staticmethod
-    def drawLoadout(loadout,goodlist,unitX,unitIndex,unitTilt,left,right,enter,keys,mousex,mousey,leftclick,rightclick):
+    def drawInfo(i):
+        """i is index of unit in stats"""
+        stat=stats[i]
+        pgp.blit(window,cam,pgp.Surface.mergeSurface(
+            font2.render(stat["name"],True,"black"),
+            font2.render(f"health: {"low" if stat["hp"]<300 else "medium" if stat["hp"]<1000 else "high"}",True,"black"),
+            font2.render(f"damage: {"low" if stat["dmg"]<50 else "medium" if stat["dmg"]<100 else "high" if stat["dmg"]<300 else "super high"}",True,"black"),
+            font2.render(f"a. speed: {"fast" if stat["aspeed"]<60 else "medium" if stat["aspeed"]<120 else "slow" if stat["aspeed"]<400 else "super slow"}",True,"black"),
+            font2.render(f"m. speed: {"slow" if stat["mspeed"]<2 else "medium" if stat["mspeed"]<4 else "fast"}",True,"black"),
+            font2.render(f"range: {"short" if stat["range"]<50 else "medium" if stat["range"]<200 else "long" if stat["range"]<400 else "super long"}",True,"black"),
+            font2.render(f"Abilities:{pgp.pyplus.bulkReplace(str([i for i in stat["p"].keys() if i in unitAbilities]),["[","]","'"],"")}", True, "black") if any(i in unitAbilities for i in stat["p"].keys()) else pg.Surface((0,0)),
+        center=False
+        ),30,30)
+
+        pgp.blit(window,cam,pgp.Surface.mergeSurface(
+            font2.render(f"Cost: {stat["cost"]}",True,"black"),
+            font2.render(f"Cooldown: {"short" if stat["cd"]<120 else "medium" if stat["cd"]<300 else "long" if stat["cd"]<800 else "super long"}",True,"black"),
+            font2.render(f"Pierce: {1 if "pierce" not in stat["p"] else "unlimited" if stat["p"]["pierce"]==-1 else stat["p"]["pierce"]}",True,"black"),
+            font2.render(f"Traits: {"traitless" if "traits" not in stat["p"] else pgp.pyplus.bulkReplace(str(stat["p"]["traits"]),["[","]","'"],"")}",True,"black"),
+            font2.render(f"Target: {"everything" if "target" not in stat["p"] else pgp.pyplus.bulkReplace(str(stat["p"]["target"]),["[","]","'"],"")}",True,"black") if any(i in unitAbilities for i in stat["p"].keys()) else pg.Surface((0,0)),
+        center=False
+        ),900,105)
+    
+    @staticmethod
+    def drawInfoBox():
+        pgp.draw.rect(window,cam,"white",pg.Rect(20,20,1880,760),border_radius=20)
+        pgp.draw.rect(window,cam,"black",pg.Rect(20,20,1880,760),5,border_radius=20)
+    
+    @staticmethod
+    def drawLoadout(loadout,goodlist,unitX,unitIndex,unitTilt,left,right,enter,keys,mousex,mousey,leftclick,rightclick,info):
         """Returns loadout, unitX, unitTilt, unitIndex"""
         i=0
         
-        for y in range(20,780,380):
-            for x in range(20,1920,380):
-                rect=pg.Rect(x,y,360,360)
-                
-                pgp.draw.rect(window,cam,"white",rect)
-                pgp.draw.rect(window,cam,"black",rect,5)
-    
-                if loadout[i]!=None:
-                    pgp.blit(window,cam,pg.transform.scale(img[loadout[i]][1],(360,360)),rect)
-                
-                i+=1
-                
+        if not info:
+            for y in range(20,780,380):
+                for x in range(20,1920,380):
+                    rect=pg.Rect(x,y,360,360)
+                    
+                    pgp.draw.rect(window,cam,"white",rect)
+                    pgp.draw.rect(window,cam,"black",rect,5)
+        
+                    if loadout[i]!=None:
+                        pgp.blit(window,cam,pg.transform.scale(img[loadout[i]][1],(360,360)),rect)
+                    
+                    if pgp.rect.collidepoint(cam,rect,mousex,mousey) and leftclick:
+                        loadout[i]=None
+                    
+                    i+=1
+                    
+        else:
+            visual.drawInfoBox()
+                    
+            
         pgp.draw.rect(window,cam,"yellow",pg.Rect(cx-95,795,190,190),5)
         x=cx-90-unitX
         
@@ -193,6 +241,9 @@ class visual:
                 pgp.draw.rect(window,cam,"black",rect,5)
                 pgp.blit(window,cam,img[i][1],rect)
                 
+                if info and cx-290<x<=cx-90:
+                    visual.drawInfo(i)
+                
                 if x==cx-90 and i not in loadout:
                     if enter:
                         for o,slot in enumerate(loadout):
@@ -225,7 +276,6 @@ class visual:
     
 def buttonStep(button:pgp.advanced.Button,popup,window,cam,mousex,mousey,leftclick):
     if popup==0:
-        if button.text=="Credits": print(button.Rect)
         button.step(window,cam,mousex,mousey,leftclick)
         
     else:
@@ -242,11 +292,13 @@ def ai(level,aimon1,aimon2,evils,ai2choice):
     aimon1+=level["aieff1"]
     aimon2+=level["aieff2"]
     
+    
+    
     #ai1 -> tries to buy random character every frame
     ai1choice=random.choice(level["enemies"])
     if aimon1>=stats[ai1choice]["cost"] and random.randint(0,60)==0:
         aimon1-=stats[ai1choice]["cost"]
-        evils.append(Unit(pg.Rect(170,550,150,150),1,stats[ai1choice]))
+        evils.append(Unit(pg.Rect(170,550-random.randint(0,20),150,150),1,stats[ai1choice]))
     
     #ai2 saves up for random character
     if ai2choice==None:
@@ -254,7 +306,7 @@ def ai(level,aimon1,aimon2,evils,ai2choice):
     else:
         if aimon2>=stats[ai2choice]["cost"]:
             aimon2-=stats[ai2choice]["cost"]
-            evils.append(Unit(pg.Rect(170,550,150,150),1,stats[ai2choice]))
+            evils.append(Unit(pg.Rect(170,550-random.randint(0,20),150,150),1,stats[ai2choice]))
             ai2choice=None
             
     return aimon1,aimon2,ai2choice
@@ -279,3 +331,4 @@ def playSong(name,loops:int=0,volume:float=1,restart=False):
         pg.mixer_music.play(loops)
         pg.mixer_music.set_volume(volume)
         selectedSong=name
+        
