@@ -335,7 +335,7 @@ def rollSlot(count):
     
 
 bPlay=pgp.advanced.Button(r,"PLAY",goto,"white",CbackgroundLine,"black","Font",sFont1Bold,75,"popup",20,{"hoverSfx":sSfx1,"clickSfx":sSfx2,"functionParameters":[1]})
-bCredits=pgp.advanced.Button(rSettings,"Settings",goto,"white",CbackgroundLine,"black","Font",sFont1Bold,75,"popup",20,{"hoverSfx":sSfx1,"clickSfx":sSfx2,"functionParameters":[7]})
+bCredits=pgp.advanced.Button(rSettings,"Credits",goto,"white",CbackgroundLine,"black","Font",sFont1Bold,75,"popup",20,{"hoverSfx":sSfx1,"clickSfx":sSfx2,"functionParameters":[7]})
 bQuit=pgp.advanced.Button(rQuit,"Quit",setPopup,"white",CbackgroundLine,"black","Font",sFont1Bold,75,"popup",20,{"hoverSfx":sSfx1,"clickSfx":sSfx2,"functionParameters":[1,"disableLeftclick"]})
 bCampaign=pgp.advanced.Button(r,"Campaign",goto,"white",CbackgroundLine,"black","Font",sFont1Bold,75,"popup",20,{"hoverSfx":sSfx1,"clickSfx":sSfx2,"functionParameters":[2,"campaign"]})
 bEvents=pgp.advanced.Button(rSettings,"Events",goto,"white",CbackgroundLine,"black","Font",sFont1Bold,75,"popup",20,{"hoverSfx":sSfx1,"clickSfx":sSfx2,"functionParameters":[2,"levelEvent"]})
@@ -799,7 +799,7 @@ while run:
         
         if len(img[evil][0])<evilAnimFrame+1:
             evilAnimFrame=0
-        surf=pg.transform.flip(pg.transform.scale(img[evil][0][evilAnimFrame],(img[evil][0][0].get_size()[0]*3,img[evil][0][0].get_size()[1]*3)),1,0)
+        unitsurf=pg.transform.flip(pg.transform.scale(img[evil][0][evilAnimFrame],(img[evil][0][0].get_size()[0]*3,img[evil][0][0].get_size()[1]*3)),1,0)
         
         rect=surf.get_rect(centerx=cx,bottom=800)
         if "x" in stats[evil]["p"]:
@@ -807,7 +807,7 @@ while run:
         if "y" in stats[evil]["p"]:
             rect.y+=stats[evil]["p"]["y"]*3/2
         
-        pgp.blit(window,cam,surf,rect)
+        pgp.blit(window,cam,unitsurf,rect)
         
         if infomenu:
             visual.drawInfoBox()
