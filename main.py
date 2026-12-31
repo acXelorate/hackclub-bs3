@@ -6,9 +6,6 @@ if getattr(sys, "frozen", False):
 else:
     EXE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-if hasattr(sys, "_MEIPASS"):
-    os.chdir(sys._MEIPASS)
-
 from consts import *
 from functions import *
 from classes import *
