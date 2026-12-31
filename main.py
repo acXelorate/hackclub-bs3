@@ -6,13 +6,18 @@ if getattr(sys, "frozen", False):
 else:
     EXE_DIR = os.path.dirname(os.path.abspath(__file__))
 
+os.chdir(EXE_DIR)
+
+ASSETS_DIR = os.path.join(EXE_DIR, "ASSETS")
+SAVE_PATH = os.path.join(EXE_DIR, "save.json")
+
 from consts import *
 from functions import *
 from classes import *
 from campaign import *
 from rooms import *
 
-SAVE_PATH = os.path.join(EXE_DIR, "save.json")
+
 
 v=1.1
 
